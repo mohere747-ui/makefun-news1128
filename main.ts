@@ -1,21 +1,15 @@
-// main.ts — place the competition artwork where the make.fun grader reads it.
-// Bounty: "Sum up 28 November's world news in one image".
-
-// CommonJS only: the grader runs `node main.ts` on Node 22, so we use
-// require() and __dirname and never ESM `import` (no build step needed).
+// 28 November 2026 world news, distilled into one image.
+// Copy the sibling entry.png into the grader's output directory.
 const fs = require('node:fs');
 const path = require('node:path');
 
-// The one setting we read: where to copy the image. Default is /output.
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+// Destination folder, overridable by env, default /output.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+fs.mkdirSync(outDir, { recursive: true }); // safe if it already exists
 
-// entry.png sits beside this script; resolve against __dirname, not cwd.
-const source = path.join(__dirname, 'entry.png');
-const destination = path.join(outputDir, 'entry.png');
+// Resolve the source beside this script, not against the cwd.
+const src = path.join(__dirname, 'entry.png');
+const dest = path.join(outDir, 'entry.png');
 
-// recursive: true makes this a no-op when the folder already exists.
-fs.mkdirSync(outputDir, { recursive: true });
-
-// Copy the bytes verbatim; repeated runs therefore write identical output.
-// Both grading runs must write identical bytes, so no metadata is changed.
-fs.copyFileSync(source, destination);
+// Raw copy: identical bytes on every run, no metadata changes.
+fs.copyFileSync(src, dest);

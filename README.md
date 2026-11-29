@@ -1,21 +1,13 @@
-# Saturday 28 November 2026 — World News in One Image
-
-My entry for the make.fun bounty "Sum up 28 November's world news in one image".
+# 28 November 2026 in One Image
 
 [![make.fun bounty](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
 [![make.fun rank](https://make.fun/badge/news-image-20261128/mohere747-ui/makefun-news1128/rank.svg)](https://make.fun/bounty/news-image-20261128)
 [![make.fun reward](https://make.fun/badge/news-image-20261128/mohere747-ui/makefun-news1128/reward.svg)](https://make.fun/bounty/news-image-20261128)
 
-## About
+`entry.png` is a 1024x1024 image summing up Saturday 28 November 2026, with a hero date, three illustrated lead stories, a world map, and all 38 sourced stories.
 
-`entry.png` is the artwork — one image summing up the world news of 28 November 2026. It lives at the repository root, beside `main.ts`.
-
-`main.ts` has a single job: it copies `entry.png` into the output directory the grader reads from, creating that directory first if needed. It uses only Node's built-in `fs` and `path` modules, so no package install or network access is required.
-
-## Run locally
+`main.ts` is a CommonJS Node 22 script that copies `entry.png` into `MAKEFUN_OUTPUT_DIR` (default `/output`), creating the directory if needed.
 
 ```
 MAKEFUN_OUTPUT_DIR=./out node main.ts
 ```
-
-This writes the copy to `./out/entry.png`. With the variable unset, the default destination is `/output/entry.png`.
